@@ -1,0 +1,30 @@
+-- ============================================================
+-- Zepto Grocery Sales — DAX Measures Reference
+-- Source: Zepto_Sales_Analysis.pbix (extracted from the data model)
+-- Table: 'Zepto Grocery Sales'
+-- ============================================================
+
+-- ---------------------------------------------------------------
+-- CORE MEASURES (used on the KPI card via the Metrics field parameter)
+-- ---------------------------------------------------------------
+
+TOTAL SALES = SUM('Zepto Grocery Sales'[Sales])
+
+AVG SALES = AVERAGE('Zepto Grocery Sales'[Sales])
+
+NO OF ITEMS = COUNTROWS('Zepto Grocery Sales')
+
+AVG RATING = AVERAGE('Zepto Grocery Sales'[Rating])
+
+
+-- ---------------------------------------------------------------
+-- FIELD PARAMETER (calculated table) — powers the "Metrics" slicer
+-- so a single card can switch between the 4 measures above
+-- ---------------------------------------------------------------
+
+Metrics = {
+    ("TOTAL SALES", NAMEOF('Zepto Grocery Sales'[TOTAL SALES]), 0),
+    ("AVG SALES", NAMEOF('Zepto Grocery Sales'[AVG SALES]), 1),
+    ("NO OF ITEMS", NAMEOF('Zepto Grocery Sales'[NO OF ITEMS]), 2),
+    ("AVG RATING", NAMEOF('Zepto Grocery Sales'[AVG RATING]), 3)
+}
